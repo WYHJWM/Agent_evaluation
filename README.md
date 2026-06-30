@@ -447,11 +447,82 @@ Agent_evaluation/
 │   └── skill_eval_api.py                  # L3: Skill 路由评测
 ├── test_suites/                           # 评测题库
 │   └── skill_eval_test_suite.md           # Skill 评测标准题库（22 skill × 10 题）
+├── slack_integration/                     # 🆕 Slack AI助理集成
+│   ├── README.md                          # Slack集成完整文档
+│   ├── app.py                             # Flask服务器主程序
+│   ├── requirements.txt                   # Python依赖
+│   ├── .env.example                       # 环境变量模板
+│   ├── Dockerfile                         # Docker镜像配置
+│   ├── docker-compose.yml                 # Docker Compose配置
+│   ├── deploy.sh                          # 一键部署脚本
+│   ├── deploy_guide.md                    # 详细部署指南
+│   ├── FAQ.md                             # 常见问题解答
+│   ├── test_bot.py                        # 本地测试工具
+│   └── advanced_features.py               # 高级功能模块
 └── docs/                                  # 补充文档
     ├── pipeline_eval_detail.md            # 管线评估详细设计
     ├── certification_detail.md            # 认证流程详细设计
     └── scoring_dimensions.md              # 评分维度配置说明
 ```
+
+---
+
+## 7. Slack AI助理集成 🆕
+
+> 📄 **完整文档：** `slack_integration/README.md`
+
+本项目新增了一个完整的 Slack AI 助理集成模块，可以将任意 AI 模型（OpenAI、Claude等）集成到 Slack 中，实现智能对话助手功能。
+
+### 主要特性
+
+- ✅ 自动响应 Slack 私信和频道消息
+- ✅ 支持多种 AI 模型（OpenAI GPT-4、Claude、国内 AI 服务）
+- ✅ 保持对话上下文记忆
+- ✅ 支持 Slash 命令（如 `/clear` 清空对话历史）
+- ✅ 完整的错误处理和日志记录
+- ✅ 提供多种部署方案（Railway、Docker、云服务器）
+- ✅ 一键部署脚本和详细部署指南
+
+### 快速开始
+
+```bash
+# 1. 进入Slack集成目录
+cd slack_integration
+
+# 2. 安装依赖
+pip install -r requirements.txt
+
+# 3. 配置环境变量
+cp .env.example .env
+# 编辑 .env 文件，填入您的 Slack Bot Token 和 AI API 密钥
+
+# 4. 启动服务器
+python app.py
+```
+
+### 部署选项
+
+| 部署方式 | 难度 | 适用场景 | 文档 |
+|---------|------|---------|------|
+| Railway.app | ⭐ 简单 | 快速部署、无需服务器管理 | [部署指南](slack_integration/deploy_guide.md) |
+| Docker | ⭐⭐ 中等 | 熟悉容器化、需要环境隔离 | [README](slack_integration/README.md) |
+| 云服务器 | ⭐⭐⭐ 较难 | 完全控制、长期运行 | [部署指南](slack_integration/deploy_guide.md) |
+| 一键脚本 | ⭐ 简单 | Ubuntu/Debian服务器 | `bash deploy.sh` |
+
+### 文档资源
+
+- **[README.md](slack_integration/README.md)** - 功能介绍、快速开始、API文档
+- **[deploy_guide.md](slack_integration/deploy_guide.md)** - 详细的分步部署指南
+- **[FAQ.md](slack_integration/FAQ.md)** - 常见问题解答和故障排查
+- **[advanced_features.py](slack_integration/advanced_features.py)** - 高级功能示例代码
+
+### 使用场景
+
+- **团队协作助手**：回答技术问题、提供代码建议
+- **客户支持**：自动回复常见问题
+- **知识库查询**：快速检索公司文档和知识
+- **工作流自动化**：触发任务、生成报告
+- **学习助手**：解答学习问题、推荐资源
 
 ---
 
